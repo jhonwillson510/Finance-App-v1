@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b2a">
+  <meta name="description" content="FinGlass — pengelola keuangan pribadi yang tenang, sederhana, dan aman.">
+  <title>FinGlass</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-mark">FG</div>
+      <p class="auth-eyebrow">PERSONAL FINANCE</p>
+      <h1>Fin<span>Glass</span></h1>
+      <p class="auth-description" id="authDescription">Kelola keuanganmu dengan lebih tenang.</p>
+      <form id="authForm">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" autocomplete="current-password" required>
+        <button class="auth-submit" id="authSubmit" type="submit">Masuk</button>
+      </form>
+      <p class="auth-message" id="authMessage" role="status"></p>
+      <div class="auth-divider"><span>ATAU</span></div>
+      <button class="google-auth" id="googleLoginBtn" type="button"><b>G</b> Masuk dengan Google</button>
+      <p class="auth-switch"><span id="authSwitchText">Belum punya akun?</span> <button id="authToggle" type="button">Daftar</button></p>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FinGlass beranda">
+        <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+        <span>Fin<span class="brand-light">Glass</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="installBtn" aria-label="Pasang aplikasi" hidden><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+        <button class="icon-btn" id="themeQuick" aria-label="Ganti tema"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/><path d="M18 2v4m-2-2h4"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="todayLabel">RINGKASAN KEUANGAN</p><h1>Keuanganmu<span class="accent-dot">.</span></h1></div>
+          <span class="status-pill"><span class="status-dot"></span> Tersimpan lokal</span>
+        </div>
+        <article class="hero-card glass-panel">
+          <div class="hero-top"><span class="muted-on-dark">TOTAL SALDO</span><button class="ghost-icon" id="toggleBalance" aria-label="Sembunyikan saldo"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="balance" id="totalBalance">Rp0</div>
+          <p class="muted-on-dark small">Gabungan seluruh akun keuangan</p>
+          <div class="hero-stats">
+            <div><span class="stat-label"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg> Pemasukan bulan ini</span><strong class="positive" id="monthIncome">Rp0</strong></div>
+            <div><span class="stat-label"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 6 6 4-4 8 9m-6 0h6v-6"/></svg> Pengeluaran bulan ini</span><strong class="negative" id="monthExpense">Rp0</strong></div>
+          </div>
+        </article>
+
+        <div class="section-heading"><div><p class="eyebrow">RINGKASAN</p><h2>Akun keuangan</h2></div><button class="text-button" data-go="accounts">Lihat semua <svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <div class="account-grid" id="homeAccounts"></div>
+
+        <div class="section-heading"><div><p class="eyebrow">AKTIVITAS TERBARU</p><h2>Transaksi terakhir</h2></div><button class="text-button" data-go="transactions">Semua <svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>
+        <div class="list-card glass-panel" id="recentTransactions"></div>
+      </section>
+
+      <section class="view" id="view-transactions">
+        <div class="page-heading"><p class="eyebrow">CATATAN KEUANGAN</p><h1>Transaksi</h1><p class="subheading">Semua uang masuk dan keluar, tercatat rapi.</p></div>
+        <div class="filter-row">
+          <button class="filter-chip selected" data-filter="all">Semua</button>
+          <button class="filter-chip" data-filter="expense">Pengeluaran</button>
+          <button class="filter-chip" data-filter="income">Pemasukan</button>
+          <button class="filter-chip" data-filter="transfer">Transfer</button>
+        </div>
+        <div class="list-card glass-panel" id="allTransactions"></div>
+      </section>
+
+      <section class="view" id="view-accounts">
+        <div class="page-heading"><p class="eyebrow">TEMPAT UANGMU</p><h1>Akun</h1><p class="subheading">Kelola saldo bank, e-wallet, cash, dan tabungan.</p></div>
+        <div class="account-total glass-panel"><span class="muted-on-dark">TOTAL SALDO</span><strong id="accountTotal">Rp0</strong><span class="muted-on-dark small">Saldo seluruh akun</span></div>
+        <div class="section-heading"><h2>Daftar akun</h2><button class="primary-small" id="addAccountBtn"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah</button></div>
+        <div class="account-list" id="accountList"></div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><p class="eyebrow">LIHAT POLA UANGMU</p><h1>Laporan</h1><p class="subheading">Pantau arus keuanganmu tanpa rumit.</p></div>
+        <div class="report-period glass-panel">
+          <button class="icon-btn" id="prevMonth" aria-label="Bulan sebelumnya"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <strong id="reportMonth"></strong>
+          <button class="icon-btn" id="nextMonth" aria-label="Bulan berikutnya"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="report-summary">
+          <article class="metric-card glass-panel"><span class="metric-label">Pemasukan</span><strong class="positive" id="reportIncome">Rp0</strong></article>
+          <article class="metric-card glass-panel"><span class="metric-label">Pengeluaran</span><strong class="negative" id="reportExpense">Rp0</strong></article>
+        </div>
+        <article class="glass-panel report-net"><span>Selisih bulan ini</span><strong id="reportNet">Rp0</strong></article>
+        <div class="section-heading"><h2>Pengeluaran per kategori</h2></div>
+        <div class="glass-panel category-report" id="categoryReport"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><p class="eyebrow">PREFERENSI</p><h1>Pengaturan</h1><p class="subheading">Atur FinGlass sesuai kebiasaanmu.</p></div>
+        <div class="settings-group glass-panel account-session"><div class="setting-row"><div class="setting-icon">✦</div><div class="setting-copy"><strong id="signedInEmail">Akun</strong><span>Sinkronisasi akun Firebase aktif</span></div><button class="signout-btn" id="signOutBtn" type="button">Keluar</button></div></div>
+        <div class="settings-group glass-panel">
+          <div class="setting-row"><div class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-1-1 0-3 2-3h2c4-5-1-11-7-11Z"/><circle cx="8" cy="9" r="1"/><circle cx="13" cy="7" r="1"/></svg></div><div class="setting-copy"><strong>Tampilan</strong><span>Pilih tema terang atau gelap</span></div><select id="themeSelect" class="select-control"><option value="dark">Gelap</option><option value="light">Terang</option><option value="system">Ikuti perangkat</option></select></div>
+          <div class="setting-row"><div class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></div><div class="setting-copy"><strong>Suara interaksi</strong><span>Nada lembut saat menggunakan aplikasi</span></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></div>
+          <div class="setting-row"><div class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="setting-copy"><strong>Sembunyikan saldo</strong><span>Privasi saat membuka aplikasi</span></div><label class="switch"><input type="checkbox" id="privacyToggle"><span></span></label></div>
+        </div>
+        <div class="section-heading"><h2>Data & keamanan</h2></div>
+        <div class="settings-group glass-panel">
+          <button class="setting-action" id="exportBtn"><span class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span><span><strong>Backup data</strong><small>Simpan salinan data ke perangkat</small></span><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="setting-action" id="importBtn"><span class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></span><span><strong>Restore data</strong><small>Pulihkan dari file backup FinGlass</small></span><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="setting-action" id="categoryManageBtn"><span class="setting-icon"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10Z"/><circle cx="8" cy="8" r="1"/></svg></span><span><strong>Kelola kategori</strong><small>Tambah kategori pemasukan dan pengeluaran</small></span><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="setting-action" id="resetBtn"><span class="setting-icon danger-bg"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span><span><strong class="danger-text">Hapus semua data</strong><small>Hapus data lokal aplikasi ini</small></span><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <p class="footnote">Data akun tersimpan di perangkat dan disinkronkan ke cloud. Tetap lakukan backup secara berkala.</p>
+        <p class="version">FinGlass · Personal Finance · Versi 1.0.3</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-view="home"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></svg><span>Home</span></button>
+      <button class="nav-item" data-view="transactions"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4m4 12H3l4 4"/></svg><span>Transaksi</span></button>
+      <button class="nav-add" id="quickAdd" aria-label="Tambah transaksi"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="nav-item" data-view="reports"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 17v-5m5 5V9m5 8V6M3 9l6-5 5 3 7-5"/></svg><span>Laporan</span></button>
+      <button class="nav-item" data-view="settings"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Setelan</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-handle"></div>
+      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">FINGLASS</p><h2 id="modalTitle">Tambah transaksi</h2></div><button class="icon-btn" id="closeModal" aria-label="Tutup"><svg xmlns="http://www.w3.org/2000/svg" class="fg-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js?v=5"></script>
+</body>
+</html>
